@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-add-money-column
+      author: tahajaiti
+      changes:
+        - tagDatabase:
+            tag: add-money-column-002
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: money
+                  type: DECIMAL(19,2)
+      rollback:
+        - dropColumn:
+            tableName: users
+            columnName: money

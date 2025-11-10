@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-add-test-column
+      author: tahajaiti
+      changes:
+        - tagDatabase:
+            tag: add-test-column-003
+        - addColumn:
+            tableName: user
+            columns:
+              - column:
+                  name: test
+                  type: DECIMAL(19,2)
+      rollback:
+        - dropColumn:
+            tableName: users
+            columnName: test
